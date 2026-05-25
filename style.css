@@ -1,0 +1,199 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8fafc; /* Lighter slate */
+    overflow-x: hidden;
+}
+
+/* --- Glassmorphism & Cards --- */
+.glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.glass-dark {
+    background: rgba(15, 23, 42, 0.85); /* Darker slate */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card {
+    background: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+    transform: translateY(-2px);
+}
+
+/* 3D Card Effect for Landing Page */
+.card-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.card-3d:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-size: 200% auto;
+    transition: all 0.4s ease;
+    box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:hover {
+    background-position: right center;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+}
+
+/* --- Inputs --- */
+.input-enhanced {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid #e2e8f0;
+}
+
+.input-enhanced:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    border-color: #3b82f6;
+    outline: none;
+    background-color: #fff;
+}
+
+/* Upload Box */
+.upload-box {
+    border: 2px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    background-color: #f8fafc;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast-enter {
+    animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --- Map Styles --- */
+.map-container {
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.map-box {
+    height: 350px; 
+    width: 100%; 
+    border-radius: 0.75rem; 
+    z-index: 1;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+#responderMap { 
+    height: 550px; 
+    width: 100%; 
+    border-radius: 0.75rem; 
+    z-index: 1; 
+}
+
+#publicMap { 
+    height: 100%; 
+    width: 100%; 
+    border-radius: 0.75rem; 
+    z-index: 1; 
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* --- Tabs --- */
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+.tab-button.active { 
+    color: #0d9488; 
+    border-color: #0d9488; 
+    font-weight: 600;
+}
+
+/* --- Modal --- */
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 9999; 
+    left: 0; top: 0; 
+    width: 100%; height: 100%; 
+    overflow: auto; 
+    background-color: rgba(15, 23, 42, 0.6); 
+    backdrop-filter: blur(6px); 
+}
+
+.modal-content { 
+    background-color: #ffffff; 
+    margin: 5% auto; 
+    padding: 2rem; 
+    border-radius: 1.5rem; 
+    width: 90%; 
+    max-width: 550px; 
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    position: relative; 
+    animation: fadeIn 0.3s ease-out; 
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* --- Toast Container --- */
+#toast-container { 
+    position: fixed; 
+    top: 1.5rem; 
+    right: 1.5rem; 
+    z-index: 10000; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 0.75rem; 
+}
+
+/* --- Chart Container --- */
+.chart-container {
+    position: relative; 
+    height: 300px; 
+    width: 100%;
+}
+
+/* --- Utility --- */
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+}
